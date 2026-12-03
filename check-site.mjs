@@ -34,6 +34,10 @@ for (const file of pages) {
   }
 }
 
+const menuData = await readFile(path.join(root, "assets/js/menu-data.js"), "utf8");
+const menuImageUrls = [...menuData.matchAll(/image:"([^"]+)"/g)].map(match => match[1]);
+if (new Set(menuImageUrls).size < 4) errors.push("menu data should use at least four distinct food/drink images");
+
 for (const file of ["assets/js/site.js","assets/js/menu-data.js","assets/js/menu.js","assets/js/cart.js"]) {
   try { await access(path.join(root,file)); }
   catch { errors.push(`missing script ${file}`); }
