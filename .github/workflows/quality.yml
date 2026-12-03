@@ -20,5 +20,7 @@ jobs:
           node --check assets/js/menu-data.js
           node --check assets/js/menu.js
           node --check assets/js/cart.js
-      - name: Check pages and local references
-        run: node check-site.mjs
+      - name: Run menu and basket tests
+        run: npm test
+      - name: Check pages, accessibility and local references
+        run: npm run check
