@@ -1,40 +1,43 @@
-# 🍛 Nkiru's Kitchen — Lagos Restaurant Landing Page
+# Nkiru's Kitchen — Restaurant Landing Page Concept
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-161B2E?style=for-the-badge&logo=githubpages&logoColor=white)](https://dauntlessdd667.github.io/nkirus-kitchen/)
-[![Made with Vanilla JS](https://img.shields.io/badge/Made_with-Vanilla_JS-E8542F?style=for-the-badge&logo=javascript&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+A responsive restaurant landing page concept inspired by Nigerian food culture and Adire visual patterns. The project demonstrates front-end layout, menu presentation and lightweight interactions using plain HTML, CSS and JavaScript.
 
-> A premium, mobile-first restaurant landing page built to showcase front-end development skills for real-world clients. Features a filterable menu, adire-inspired Nigerian design language, and fully interactive ordering flow.
+## Features
 
-![Screenshot of Nkiru's Kitchen landing page](./screenshot.png)
+- Responsive navigation for mobile and desktop.
+- Filterable menu categories: Mains, Small Chops, Sides and Drinks.
+- Menu-item spice-level indicators.
+- Adire-inspired geometric details and an indigo/pepper-red visual palette.
+- Interactive order modal for demonstration.
+- Scroll-reveal effects and reduced-motion consideration.
 
----
+## Technology
 
-## 🚀 Live Demo
-**View it live:** [dauntlessdd667.github.io/nkirus-kitchen](https://dauntlessdd667.github.io/nkirus-kitchen/)
+- HTML5
+- CSS3 (custom properties, Grid, Flexbox and animations)
+- Vanilla JavaScript
+- Google Fonts
 
----
+## Run locally
 
-## ✨ Key Features
+No framework, package manager or build step is required.
 
-- **Filterable Menu Grid** – Toggle between *Mains, Small Chops, Sides, and Drinks* using pure Vanilla JavaScript (no frameworks).
-- **Spice-Level Indicators** – Unique "pepper-dot" rating system instead of generic stars, tying into the restaurant's Nigerian identity.
-- **Adire-Inspired Design** – Custom geometric dividers and deep indigo/pepper-red color palette that moves beyond typical "cream and terracotta" AI templates.
-- **Fully Responsive** – Mobile-first CSS architecture, hamburger navigation, and fluid typography that looks stunning on phones, tablets, and desktops.
-- **Interactive Order Modal** – Click any menu item to trigger a (demo) order form with keyboard accessibility and `prefers-reduced-motion` support.
-- **Scroll-Reveal Animations** – Subtle fade-ups that add polish without sacrificing performance.
+1. Clone the repository.
+2. Open a terminal in the project directory.
+3. Start a local server:
 
----
+   ```bash
+   python -m http.server 8000
+   ```
 
-## 🛠️ Tech Stack
+4. Open [http://localhost:8000](http://localhost:8000).
 
-| Technology | Purpose |
-| :--- | :--- |
-| **HTML5** | Semantic markup & accessibility (ARIA labels, landmark roles) |
-| **CSS3** | Custom properties (variables), CSS Grid, Flexbox, keyframe animations |
-| **Vanilla JavaScript** | Menu filtering, modal toggles, scroll-reveal observer, mobile nav |
-| **Google Fonts** | Fraunces (Display), Inter (Body), IBM Plex Mono (Prices/Labels) |
-| **GitHub Pages** | Hosting & deployment |
+## Project status and limitations
 
----
+This is a front-end concept, not a live restaurant ordering system. The order modal demonstrates an interface only; it does not submit orders to a restaurant, process payments or connect to a backend.
 
-## 📂 Project Structure
+The repository includes a screenshot reference at `screenshot.png` where available. Live deployment availability should be checked separately.
+
+## License
+
+No license has been specified in this repository. Ask the repository owner before reusing or redistributing the code.
