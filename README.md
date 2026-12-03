@@ -43,7 +43,8 @@ order.html
 ```
 
 ## Next
-- Browser tests for filters, basket persistence and quantity limits.
+- Real-browser tests for filters, basket persistence and quantity limits.
+- Automated Node checks for menu data integrity, safe basket limits, local references and accessible markup.
 - Accessibility and low-bandwidth Android QA.
 - Backend ordering only after verified owner details and requirements exist.
 
