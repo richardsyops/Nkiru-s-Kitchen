@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Party Jollof Rice",
+    "category": "mains",
+    "price": 4500,
+    "description": "Smoky long-grain rice cooked in a rich tomato and pepper base, served with sweet fried plantain.",
+    "tag": "Signature favourite",
+    "image": "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=1200&q=85",
+    "alt": "A freshly prepared rice dish with colourful ingredients"
+  },
+  {
+    "name": "Egusi Soup & Swallow",
+    "category": "mains",
+    "price": 5200,
+    "description": "A hearty melon-seed soup concept with leafy greens and assorted traditional accompaniments.",
+    "tag": "Comfort food",
+    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85",
+    "alt": "A hearty soup-inspired meal with greens"
+  },
+  {
+    "name": "Peppered Goat Meat",
+    "category": "mains",
+    "price": 6000,
+    "description": "Tender meat tossed in a bold pepper sauce with a smoky finish.",
+    "tag": "Pepper lovers",
+    "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Grilled meat pieces with seasoning"
+  },
+  {
+    "name": "Suya Platter",
+    "category": "chops",
+    "price": 3800,
+    "description": "Grilled skewers inspired by the street-side classic, with onion and fresh pepper.",
+    "tag": "From the grill",
+    "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=85",
+    "alt": "A platter of grilled and seasoned meat"
+  },
+  {
+    "name": "Small Chops Combo",
+    "category": "chops",
+    "price": 4000,
+    "description": "A party-style mix of savoury bites made for sharing with friends.",
+    "tag": "Made for sharing",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85",
+    "alt": "A plate of small savoury bites"
+  },
+  {
+    "name": "Puff Puff",
+    "category": "chops",
+    "price": 1200,
+    "description": "Soft, lightly sweet golden bites with a delicate crisp outside.",
+    "tag": "Sweet bite",
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85",
+    "alt": "A colourful plate of snack-style food"
+  },
+  {
+    "name": "Fried Plantain",
+    "category": "sides",
+    "price": 1500,
+    "description": "Ripe plantain, caramelised at the edges and soft in the middle.",
+    "tag": "Side dish",
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Fresh food and vegetables on a plate"
+  },
+  {
+    "name": "Pepper Stew",
+    "category": "sides",
+    "price": 1800,
+    "description": "A rich, slow-simmered pepper and tomato sauce concept.",
+    "tag": "Kitchen staple",
+    "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=85",
+    "alt": "A rich stew-inspired dish"
+  },
+  {
+    "name": "Zobo Cooler",
+    "category": "drinks",
+    "price": 1000,
+    "description": "A chilled hibiscus-inspired drink with a bright, refreshing finish.",
+    "tag": "Refreshing",
+    "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1200&q=85",
+    "alt": "A refreshing chilled red drink"
+  }
+]
