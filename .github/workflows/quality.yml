@@ -1,0 +1,24 @@
+name: Website quality
+
+on:
+  push:
+    branches: [main, feat/multipage-menu-experience]
+  pull_request:
+    branches: [main]
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/site.js
+          node --check assets/js/menu-data.js
+          node --check assets/js/menu.js
+          node --check assets/js/cart.js
+      - name: Check pages and local references
+        run: node check-site.mjs
