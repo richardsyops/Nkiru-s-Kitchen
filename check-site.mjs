@@ -21,6 +21,17 @@ for (const file of pages) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(root, file);
   if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`${relative}: missing page title`);
+  if (!/<meta\\s+name=["']viewport["']/i.test(html)) errors.push(`${relative}: missing viewport metadata`);
+  if (!/class=["']skip-link["']/i.test(html)) errors.push(`${relative}: missing skip link`);
+  if (/href=["']\\s*#["']/i.test(html)) errors.push(`${relative}: placeholder anchor found`);
+  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map(match => match[1]);
+  if (new Set(ids).size !== ids.length) errors.push(`${relative}: duplicate id found`);
+  for (const link of html.matchAll(/<a\\b([^>]*)>/gi)) {
+    const attrs = link[1];
+    if (/target=["']_blank["']/i.test(attrs) && !/rel=["'][^"']*(?:noopener|noreferrer)[^"']*["']/i.test(attrs)) errors.push(`${relative}: new-tab link missing rel protection`);
+    const hash = attrs.match(/href=["']#([^"']+)["']/i);
+    if (hash && !ids.includes(hash[1])) errors.push(`${relative}: missing in-page target #${hash[1]}`);
+  }
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"'#]+)["']/gi)) {
     const ref = match[1].trim();
     if (!ref || /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(ref)) continue;
