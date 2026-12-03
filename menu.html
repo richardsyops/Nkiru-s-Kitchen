@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#161B2E">
+<meta name="description" content="A Nigerian food restaurant website concept celebrating Lagos flavours, jollof, suya, soups and small chops.">
+<title>Menu | Nkiru's Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">Nkiru's <span>Kitchen</span></a>
+    <div class="nav-links">
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="story.html#about">Our Story</a>
+      <a href="story.html#testimonials">Reviews</a>
+      <a href="order.html">Visit / Order</a>
+    </div>
+    <div class="nav-cta">
+      <a href="order.html" class="btn btn-ghost">Visit Details</a>
+      <a href="order.html#orderForm" class="btn btn-primary">Order Now</a>
+    </div>
+    <button class="burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu</a>
+  <a href="story.html#about">Our Story</a>
+  <a href="story.html#testimonials">Reviews</a>
+  <a href="order.html">Visit / Order</a>
+</div>
+<main id="top">
+<div class="wrap page-intro"><div class="eyebrow">Fresh from the kitchen</div><h1>The <em>Menu.</em></h1><p>Explore Nigerian favourites, small chops, sides and drinks. Prices shown are illustrative for this portfolio concept.</p></div>
+<section class="featured-section" style="padding-top:0">
+<div class="wrap">
+<img class="menu-photo" src="https://images.unsplash.com/photo-1793214659438-f29d2ced87e4?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="A spread of African dishes including rice and sides" loading="lazy">
+<section id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">The Menu</div>
+        <h2>Nothing on here is a compromise.</h2>
+        <p>Every dish is cooked to order in small batches — if we run out of something, it means it was good. Spice level shown in pepper dots, from mild (one) to "why is my nose running" (three).</p>
+      </div>
+
+      <div class="menu-filters" role="tablist" aria-label="Filter menu by category">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="mains">Mains</button>
+        <button class="filter-btn" data-filter="chops">Small Chops</button>
+        <button class="filter-btn" data-filter="sides">Sides</button>
+        <button class="filter-btn" data-filter="drinks">Drinks</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+
+        <article class="dish-card" data-cat="mains">
+          <div class="dish-top"><h3>Party Jollof</h3><span class="dish-price">₦4,500</span></div>
+          <p>Smoked long-grain rice, our three-pepper base, served with fried plantain.</p>
+          <div class="dish-meta"><span class="dish-tag">Signature</span><div class="spice"><i class="on"></i><i class="on"></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="mains">
+          <div class="dish-top"><h3>Egusi & Pounded Yam</h3><span class="dish-price">₦5,200</span></div>
+          <p>Melon seed stew, assorted meat, dried fish, cooked low for hours.</p>
+          <div class="dish-meta"><span class="dish-tag">House favorite</span><div class="spice"><i class="on"></i><i></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="mains">
+          <div class="dish-top"><h3>Peppered Goat Meat</h3><span class="dish-price">₦6,000</span></div>
+          <p>Slow-braised goat, finished on open flame, tossed in fresh pepper sauce.</p>
+          <div class="dish-meta"><span class="dish-tag">Best seller</span><div class="spice"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="chops">
+          <div class="dish-top"><h3>Suya Platter</h3><span class="dish-price">₦3,800</span></div>
+          <p>Beef skewers, yaji spice rub, charred over coal, sliced onion and tomato.</p>
+          <div class="dish-meta"><span class="dish-tag">Grilled to order</span><div class="spice"><i class="on"></i><i class="on"></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="chops">
+          <div class="dish-top"><h3>Puff Puff</h3><span class="dish-price">₦1,200</span></div>
+          <p>Fried dough, lightly sweet, crisp outside, soft inside. Comes six per plate.</p>
+          <div class="dish-meta"><span class="dish-tag">Snack</span><div class="spice"><i></i><i></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="chops">
+          <div class="dish-top"><h3>Small Chops Combo</h3><span class="dish-price">₦4,000</span></div>
+          <p>Spring rolls, samosa, chicken skewer, gizzard — built for sharing (or not).</p>
+          <div class="dish-meta"><span class="dish-tag">Party pack</span><div class="spice"><i class="on"></i><i></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="sides">
+          <div class="dish-top"><h3>Fried Plantain</h3><span class="dish-price">₦1,500</span></div>
+          <p>Ripe plantain, fried to that edge between caramelized and burnt — on purpose.</p>
+          <div class="dish-meta"><span class="dish-tag">Side</span><div class="spice"><i></i><i></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="sides">
+          <div class="dish-top"><h3>Moin Moin</h3><span class="dish-price">₦1,800</span></div>
+          <p>Steamed bean pudding, boiled egg inside, wrapped the traditional way.</p>
+          <div class="dish-meta"><span class="dish-tag">Side</span><div class="spice"><i class="on"></i><i></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="drinks">
+          <div class="dish-top"><h3>Zobo</h3><span class="dish-price">₦1,000</span></div>
+          <p>Hibiscus, ginger, pineapple — cold, tart, and exactly what the pepper needs.</p>
+          <div class="dish-meta"><span class="dish-tag">Chilled</span><div class="spice"><i></i><i></i><i></i></div></div>
+        </article>
+
+        <article class="dish-card" data-cat="drinks">
+          <div class="dish-top"><h3>Chapman</h3><span class="dish-price">₦2,200</span></div>
+          <p>The classic Nigerian mocktail — citrus, grenadine, a slice of cucumber.</p>
+          <div class="dish-meta"><span class="dish-tag">House mix</span><div class="spice"><i></i><i></i><i></i></div></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <a href="index.html" class="logo">Nkiru's <span>Kitchen</span></a>
+    <div class="footer-links">
+      <a href="menu.html">Menu</a>
+      <a href="story.html#about">Our Story</a>
+      <a href="story.html#testimonials">Reviews</a>
+      <a href="order.html">Visit / Order</a>
+    </div>
+  </div>
+  <div class="wrap footer-small">© 2026 Nkiru's Kitchen. Portfolio concept only — not a real restaurant. Menu prices, address and contact details are illustrative.</div>
+  <div class="wrap food-credit">Food photography: <a href="https://unsplash.com/photos/a-plate-of-food-gmQfS47FBOM" target="_blank" rel="noreferrer">Keesha's Kitchen</a>, <a href="https://unsplash.com/photos/a-couple-plates-of-food-3gbiqiGJYUc" target="_blank" rel="noreferrer">Keesha's Kitchen</a> and <a href="https://unsplash.com/photos/assorted-dishes-with-yuca-and-rice-Z4u67tvjYEo" target="_blank" rel="noreferrer">Rejoice Denhere</a> via Unsplash.</div>
+</footer>
+</body>
+</html>
