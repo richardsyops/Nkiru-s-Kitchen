@@ -1,9 +1,11 @@
-# Nkiru's Kitchen — Restaurant Landing Page Concept
+# Nkiru's Kitchen — Multi-page Restaurant Website Concept
 
-A responsive restaurant landing page concept inspired by Nigerian food culture and Adire visual patterns. The project demonstrates front-end layout, menu presentation and lightweight interactions using plain HTML, CSS and JavaScript.
+A responsive, multi-page restaurant website concept inspired by Nigerian food culture and Adire visual patterns. The project demonstrates page architecture, menu presentation, food photography and lightweight interactions using plain HTML, CSS and JavaScript.
 
 ## Features
 
+- Separate Home, Menu, Our Story, Reviews and Visit / Order experiences.
+- Shared external stylesheet and JavaScript across pages.
 - Responsive navigation for mobile and desktop.
 - Filterable menu categories: Mains, Small Chops, Sides and Drinks.
 - Menu-item spice-level indicators.
