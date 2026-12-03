@@ -5,14 +5,14 @@ const menu = require("../assets/js/menu-data.js");
 
 const read = file => fs.readFileSync(file, "utf8");
 
-test("menu data has unique IDs, usable prices and licensed-image metadata", () => {
+test("menu data has unique IDs, usable prices and approved image-host metadata", () => {
   assert.equal(menu.length, 8);
   assert.equal(new Set(menu.map(item => item.id)).size, menu.length);
   for (const item of menu) {
     assert.match(item.id, /^[a-z0-9-]+$/);
     assert.ok(item.name && item.description && item.alt && item.tag);
     assert.ok(Number.isInteger(item.price) && item.price > 0);
-    assert.ok(["mains", "snacks", "drinks"].includes(item.category));
+    assert.ok(["mains", "soups", "small-chops", "drinks"].includes(item.category));
     const image = new URL(item.image);
     assert.equal(image.protocol, "https:");
     assert.equal(image.hostname, "images.unsplash.com");
