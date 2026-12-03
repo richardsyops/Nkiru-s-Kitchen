@@ -1,4 +1,4 @@
-window.NK_MENU = [
+const menuItems = [
 {id:"party-jollof",name:"Party Jollof Rice",category:"mains",price:4500,description:"Smoky tomato rice with a deep pepper base.",tag:"House favourite",image:"https://images.unsplash.com/photo-1665333048952-a3ee97714c6b?auto=format&fit=crop&fm=jpg&q=85&w=900",alt:"Illustrative Nigerian food photograph; not an exact image of this menu item"},
 {id:"suya-platter",name:"Suya Platter",category:"mains",price:6500,description:"Grilled, spice-rubbed beef with onions and fresh pepper.",tag:"Grill",image:"https://images.unsplash.com/photo-1793214659438-f29d2ced87e4?auto=format&fit=crop&fm=jpg&q=85&w=900",alt:"Illustrative Nigerian food photograph; not an exact image of this menu item"},
 {id:"egusi-swallow",name:"Egusi & Swallow",category:"soups",price:5200,description:"A rich melon-seed soup concept served with a choice of swallow.",tag:"Comfort food",image:"https://images.unsplash.com/photo-1665332561290-cc6757172890?auto=format&fit=crop&fm=jpg&q=85&w=900",alt:"Illustrative Nigerian food photograph; not an exact image of this menu item"},
@@ -7,4 +7,6 @@ window.NK_MENU = [
 {id:"moi-moi",name:"Moi Moi",category:"small-chops",price:1500,description:"A savoury steamed bean pudding, served as a side.",tag:"Side",image:"https://images.unsplash.com/photo-1665332561290-cc6757172890?auto=format&fit=crop&fm=jpg&q=85&w=900",alt:"Illustrative Nigerian food photograph; not an exact image of this menu item"},
 {id:"chapman",name:"Chapman",category:"drinks",price:2200,description:"A bright citrus mocktail with cucumber and grenadine.",tag:"House mix",image:"https://images.unsplash.com/photo-1622990628493-249cca6603e9?auto=format&fit=crop&fm=jpg&q=85&w=900",alt:"Illustrative food photograph for a sample drink listing"},
 {id:"zobo",name:"Chilled Zobo",category:"drinks",price:1200,description:"A hibiscus drink concept with ginger and fruit notes.",tag:"Refreshing",image:"https://images.unsplash.com/photo-1622990628493-249cca6603e9?auto=format&fit=crop&fm=jpg&q=85&w=900",alt:"Illustrative food photograph for a sample drink listing"}
-];
+ ];
+if (typeof window !== "undefined") window.NK_MENU = menuItems;
+if (typeof module !== "undefined" && module.exports) module.exports = menuItems;
