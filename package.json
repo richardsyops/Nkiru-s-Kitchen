@@ -1,0 +1,13 @@
+{
+  "name": "nkiru-kitchen-demo",
+  "private": true,
+  "description": "Multi-page Nigerian restaurant website concept",
+  "scripts": {
+    "check": "node check-site.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "verify": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
