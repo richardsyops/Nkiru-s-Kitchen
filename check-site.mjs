@@ -1,0 +1,45 @@
+import { readdir, readFile, access } from "node:fs/promises";
+import path from "node:path";
+
+const root = process.cwd();
+const pages = [];
+const errors = [];
+
+async function walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) await walk(full);
+    else if (entry.isFile() && entry.name.endsWith(".html")) pages.push(full);
+  }
+}
+
+await walk(root);
+if (!pages.length) throw new Error("No HTML pages found.");
+
+for (const file of pages) {
+  const html = await readFile(file, "utf8");
+  const relative = path.relative(root, file);
+  if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`${relative}: missing page title`);
+  for (const match of html.matchAll(/\b(?:href|src)=["']([^"'#]+)["']/gi)) {
+    const ref = match[1].trim();
+    if (!ref || /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(ref)) continue;
+    const local = decodeURIComponent(ref.split(/[?#]/, 1)[0]);
+    if (!local) continue;
+    try { await access(path.resolve(path.dirname(file), local)); }
+    catch { errors.push(`${relative}: missing local target ${ref}`); }
+  }
+  for (const image of html.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\balt=["'][^"']*["']/i.test(image[0])) errors.push(`${relative}: image missing alt text`);
+  }
+}
+
+for (const file of ["assets/js/site.js","assets/js/menu-data.js","assets/js/menu.js","assets/js/cart.js"]) {
+  try { await access(path.join(root,file)); }
+  catch { errors.push(`missing script ${file}`); }
+}
+if (errors.length) {
+  console.error(errors.map(error => `- ${error}`).join("\n"));
+  process.exit(1);
+}
+console.log(`Site integrity passed: ${pages.length} HTML pages, local references and image alt text checked.`);
