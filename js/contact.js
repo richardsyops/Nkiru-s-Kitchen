@@ -1,0 +1,1 @@
+const form=document.getElementById("enquiry-form");const feedback=document.getElementById("form-feedback");if(form&&feedback){form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;feedback.textContent="Demo preview complete. This form is not connected to a server, so no message was sent or stored.";feedback.classList.add("is-visible")})}
