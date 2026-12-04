@@ -56,6 +56,6 @@
     const advance=document.getElementById("advance-status");advance.disabled=stage>=steps.length-1;advance.textContent=stage>=steps.length-1?"Demo complete":"Advance demo status →";
     advance.onclick=()=>{stage=Math.min(steps.length-1,stage+1);try{const saved=JSON.parse(localStorage.getItem("nk-demo-last-order")||"{}");saved.stage=stage;localStorage.setItem("nk-demo-last-order",JSON.stringify(saved));}catch{}renderTracker(stage);};
   }
-  function restoreConfirmation(){try{const order=JSON.parse(localStorage.getItem("nk-demo-last-order")||"null");if(order&&order.id)showConfirmation(order);}catch{}}
+  function restoreConfirmation(){try{if(Object.values(read()).some(q=>q>0))return;const order=JSON.parse(localStorage.getItem("nk-demo-last-order")||"null");if(order&&order.id)showConfirmation(order);}catch{}}
   render();restoreConfirmation();
 })();
