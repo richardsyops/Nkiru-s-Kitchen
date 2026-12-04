@@ -6,18 +6,18 @@ A responsive, multi-page restaurant website concept inspired by Nigerian food cu
 
 ## Pages
 - `index.html` — editorial landing page with Nigerian food photography.
-- `menu.html` — instant search, category filters, spice labels and add-to-basket feedback.
+- `menu.html` — URL-aware instant search and category filters, soup swallow variants, beverage serving tags, spice indicators and add-to-basket feedback.
 - `story.html` — Nigerian culinary heritage and hospitality concept.
 - `contact.html` — client-side validated form with an instant demo confirmation.
 - `order.html` — editable basket, delivery/pickup choice, validated demo checkout and interactive status tracker.
 
 ## Features
 - Shared slide-over basket drawer available from every page.
-- Basket quantities, item removal and totals persisted in browser `localStorage`.
+- Variant-aware basket quantities, item removal and totals persisted in browser `localStorage`.
 - Kitchen notes / spice preference shared between the drawer and checkout.
-- Naira (₦) formatting used consistently throughout.
+- Naira (₦) formatting used consistently throughout, with a sample delivery fee calculated at checkout.
 - Responsive mobile navigation, visible focus states and reduced-motion support.
-- Checkout creates a local demo order number and simulated preparation stages only.
+- An empty basket offers one-click house favourites; checkout creates a local demo order number and simulated preparation stages only.
 
 ## Run locally
 Requires Python 3:
@@ -31,7 +31,7 @@ Requires Node.js 20 or newer:
 ```bash
 npm run verify
 ```
-The checks cover page references, navigation, menu data, category/spice metadata, basket safeguards, and demo checkout/contact flows. They do not replace real-browser and mobile testing.
+The checks cover page references, navigation, menu data, category and beverage metadata, URL filters, variant persistence, basket safeguards, delivery-fee calculations, and demo checkout/contact flows. They do not replace real-browser and mobile testing.
 
 ## Important limitations
 - No backend, database, authentication, live restaurant inbox, payments, delivery integration or real order submission.
