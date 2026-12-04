@@ -28,7 +28,7 @@ Open `http://localhost:8000`.
 - No backend, database, payments, delivery integration or real order submission.
 - Basket data remains in the current browser.
 - Prices and menu entries are illustrative.
-- Food photos are remote Unsplash/Rawpixel assets; verify current license and attribution requirements before commercial use.
+- Food photos are remote Unsplash assets; verify current license and attribution requirements before commercial use.
 - Replace sample content and add locally optimized licensed images before production.
 
 ## Structure
@@ -42,9 +42,17 @@ contact.html
 order.html
 ```
 
-## Next
+## Automated checks
+Run the included integrity checks and tests with Node.js 20 or newer:
+
+```bash
+npm run verify
+```
+
+The checks cover local page references, navigation markup, menu data, image metadata, safe basket quantities and key demo safeguards. They do not replace real-browser testing.
+
+## Remaining validation
 - Real-browser tests for filters, basket persistence and quantity limits.
-- Automated Node checks for menu data integrity, safe basket limits, local references and accessible markup.
 - Accessibility and low-bandwidth Android QA.
 - Backend ordering only after verified owner details and requirements exist.
 
