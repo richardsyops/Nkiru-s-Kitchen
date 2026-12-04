@@ -1,10 +1,8 @@
 # Image credits
 
-The website uses remote illustrative food photography. These images are visual references and are not guaranteed to depict the exact sample dish shown beside them.
+Food photography is loaded remotely for this portfolio demonstration. Images are illustrative and may not depict the exact sample dish shown on a menu card.
 
-- Chibuzo Nwaneri — Nigerian jollof rice with chicken, Unsplash. [Photo page](https://unsplash.com/photos/a-table-topped-with-plates-of-food-and-a-bowl-of-rice-icciS_O3Gkk).
-- Keesha's Kitchen — Nigerian-style food photography, Unsplash. [Photo page](https://unsplash.com/photos/a-plate-of-food-gmQfS47FBOM) and [additional food image](https://unsplash.com/photos/a-couple-plates-of-food-3gbiqiGJYUc).
-- Rejoice Denhere — assorted African food, Unsplash. [Photo page](https://unsplash.com/photos/assorted-dishes-with-yuca-and-rice-Z4u67tvjYEo).
-- Anshu A — red hibiscus beverage photograph, Unsplash. [Photo page](https://unsplash.com/photos/clear-drinking-glass-with-red-liquid-1Gm_xrfRzUA).
+- **Halima Waziri** — *Party Nigerian jollof rice*, Wikimedia Commons. Licensed under **CC BY-SA**; attribution and share-alike terms apply. [File page and license](https://commons.wikimedia.org/wiki/File:Party_Nigerian_jollof_rice.jpg). Used for the home and story hero imagery.
+- Additional illustrative food and drink photographs are served from Unsplash image CDN URLs. The current source file does not map every CDN image to its original photographer page; replace these with locally stored, verified assets and complete attribution before commercial deployment.
 
-The photographs are illustrative, not exact depictions of the sample menu dishes. Review the current provider terms before commercial deployment. Prefer downloading optimized licensed assets into the repository and retaining attribution where required. The menu data intentionally uses generic alt text to avoid claiming that a photo is an exact representation of an individual sample dish.
+The website does not bundle these remote image files. Check the source license and attribution terms before using the imagery in a commercial project. Do not treat a remote image URL as proof of a commercial-use license.
