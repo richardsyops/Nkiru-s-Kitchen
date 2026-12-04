@@ -13,7 +13,7 @@ test("menu data has unique IDs, usable Naira prices, categories and image metada
     assert.ok(item.name && item.description && item.alt && item.tag);
     assert.ok(Number.isInteger(item.price) && item.price > 0);
     assert.ok(categories.has(item.category));
-    if (item.category === "drinks") assert.match(item.beverageTag, /Served chilled.*Non-alcoholic/);
+    if (item.category === "drinks") { assert.match(item.beverageTag, /Served chilled.*Non-alcoholic/); assert.equal(Object.hasOwn(item, "spice"), false); }
     else assert.ok(["Mild", "Medium", "Hot"].includes(item.spice));
     assert.equal(new URL(item.image).protocol, "https:");
   }
