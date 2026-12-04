@@ -2,7 +2,7 @@ name: Website quality
 
 on:
   push:
-    branches: [main, feat/multipage-menu-experience]
+    branches: [main, feat/multipage-menu-experience, feat/shared-basket-and-demo-checkout]
   pull_request:
     branches: [main]
 
