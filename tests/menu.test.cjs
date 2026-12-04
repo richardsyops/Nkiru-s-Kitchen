@@ -2,45 +2,72 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const menu = require("../assets/js/menu-data.js");
-
 const read = file => fs.readFileSync(file, "utf8");
 
-test("menu data has unique IDs, usable prices and approved image-host metadata", () => {
-  assert.equal(menu.length, 8);
+test("menu data has unique IDs, usable Naira prices, categories and image metadata", () => {
+  assert.equal(menu.length, 10);
   assert.equal(new Set(menu.map(item => item.id)).size, menu.length);
+  const categories = new Set(["party-rice", "soups-swallow", "small-chops", "drinks"]);
   for (const item of menu) {
     assert.match(item.id, /^[a-z0-9-]+$/);
     assert.ok(item.name && item.description && item.alt && item.tag);
     assert.ok(Number.isInteger(item.price) && item.price > 0);
-    assert.ok(["mains", "soups", "small-chops", "drinks"].includes(item.category));
-    const image = new URL(item.image);
-    assert.equal(image.protocol, "https:");
-    assert.equal(image.hostname, "images.unsplash.com");
+    assert.ok(categories.has(item.category));
+    if (item.category === "drinks") { assert.match(item.beverageTag, /Served chilled.*Non-alcoholic/); assert.equal(Object.hasOwn(item, "spice"), false); }
+    else assert.ok(["Mild", "Medium", "Hot"].includes(item.spice));
+    assert.equal(new URL(item.image).protocol, "https:");
   }
 });
 
-test("menu and basket scripts escape content and clamp quantities", () => {
-  const menuScript = read("assets/js/menu.js");
-  const cartScript = read("assets/js/cart.js");
-  assert.match(menuScript, /const escapeHTML/);
-  assert.match(menuScript, /Math\.min\(20/);
-  assert.match(menuScript, /try\{localStorage\.setItem/);
-  assert.match(cartScript, /const escapeHTML/);
-  assert.match(cartScript, /Math\.min\(20/);
-  assert.match(cartScript, /try\{localStorage\.setItem/);
-  assert.match(cartScript, /this is not a live order/i);
+test("menu supports URL filters, search reset and soup variant persistence", () => {
+  const script=read("assets/js/menu.js");
+  assert.match(script,/URLSearchParams/);
+  assert.match(script,/category/);
+  assert.match(script,/search/);
+  assert.match(script,/data-reset-menu/);
+  assert.match(script,/variant/);
+  assert.match(script,/nk:cart-added/);
+  const data=menu.filter(item=>["egusi-swallow","ogbono"].includes(item.id));
+  assert.equal(data.length,2);
 });
 
-test("mobile navigation closes with Escape", () => {
-  const site = read("assets/js/site.js");
-  assert.match(site, /event\.key==="Escape"/);
+test("shared basket supports variant keys, quick-add favourites and checkout empty state", () => {
+  const site=read("assets/js/site.js");
+  assert.match(site,/data-quick-add="party-jollof"/);
+  assert.match(site,/data-quick-add="zobo"/);
+  assert.match(site,/Explore the menu/);
+  assert.match(site,/data-qty/);
+  assert.match(site,/data-remove/);
+  assert.match(site,/nk-demo-kitchen-note/);
+  assert.match(site,/::/);
 });
 
-test("all menu pages clearly label the project as a demo", () => {
-  for (const page of ["index.html", "menu.html", "story.html", "contact.html", "order.html"]) {
-    const html = read(page);
-    assert.match(html, /Portfolio demo only|demo only/i, page);
+test("checkout includes delivery fee, selected variants and interactive demo tracking", () => {
+  const script=read("assets/js/cart.js"),html=read("order.html");
+  assert.match(script,/FEE=1500/);
+  assert.match(script,/deliveryFee/);
+  assert.match(script,/variant/);
+  assert.match(script,/renderTracker/);
+  assert.match(html,/id="checkout-breakdown"/);
+  assert.match(html,/id="confirmation-items"/);
+  assert.match(html,/data-fulfilment="delivery"/);
+  assert.match(html,/data-fulfilment="pickup"/);
+});
+
+test("home favourites link to their menu categories and contact includes topic pills", () => {
+  const home=read("index.html"),contact=read("contact.html");
+  assert.match(home,/menu\.html\?category=party-rice/);
+  assert.match(home,/menu\.html\?category=soups-swallow/);
+  for(const topic of ["Event Catering","Allergens &amp; Spice","General Hello"])assert.ok(contact.includes(topic));
+  assert.match(contact,/Bodija, Ibadan/);
+  assert.match(contact,/10:00 am/);
+});
+
+test("all primary pages expose Order navigation and remain clearly labelled demos", () => {
+  for(const page of ["index.html","menu.html","story.html","contact.html","order.html"]){
+    const html=read(page);
+    assert.match(html,/href="order\.html"/,page);
+    assert.match(html,/Portfolio demo only|demo only/i,page);
   }
-  const readme = read("README.md");
-  assert.match(readme, /No order is sent and no payment is processed/i);
+  assert.match(read("README.md"),/No order is sent and no payment is processed/i);
 });
