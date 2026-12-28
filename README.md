@@ -31,7 +31,7 @@ Requires Node.js 20 or newer:
 ```bash
 npm run verify
 ```
-The checks cover page references, navigation, menu data, category and beverage metadata, URL filters, variant persistence, basket safeguards, delivery-fee calculations, and demo checkout/contact flows. They do not replace real-browser and mobile testing.
+The checks cover page references, navigation, menu data, category and beverage metadata, URL filters, variant persistence, basket safeguards, delivery-fee calculations, demo checkout/contact flows and malformed restored-order rejection. They do not replace real-browser and mobile testing.
 
 ## Important limitations
 - No backend, database, authentication, live restaurant inbox, payments, delivery integration or real order submission.

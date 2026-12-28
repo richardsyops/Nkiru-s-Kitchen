@@ -71,3 +71,42 @@ test("all primary pages expose Order navigation and remain clearly labelled demo
   }
   assert.match(read("README.md"),/No order is sent and no payment is processed/i);
 });
+
+
+const { isValidDemoOrder } = require("../assets/js/cart-core.js");
+
+test("demo order restore accepts only totals and variants that match the current menu", () => {
+  const order = {
+    id: "NK-1234567",
+    customer: "Ada",
+    fulfilment: "delivery",
+    address: "12 Sample Street, Ibadan",
+    items: [{ name: "Egusi & Swallow", variant: "Eba", qty: 2, price: 6200 }],
+    subtotal: 12400,
+    deliveryFee: 1500,
+    note: "Easy on the pepper",
+    stage: 1
+  };
+  assert.equal(isValidDemoOrder(order, menu), true);
+  assert.equal(isValidDemoOrder({ ...order, subtotal: 1 }, menu), false);
+  assert.equal(isValidDemoOrder({ ...order, items: [{ ...order.items[0], variant: "<img src=x>" }] }, menu), false);
+  assert.equal(isValidDemoOrder({ ...order, items: [{ ...order.items[0], qty: 999 }] }, menu), false);
+  assert.equal(isValidDemoOrder({ ...order, stage: 99 }, menu), false);
+});
+
+test("demo order restore rejects malformed objects and unknown menu items", () => {
+  assert.equal(isValidDemoOrder(null, menu), false);
+  assert.equal(isValidDemoOrder({ id: "NK-1234567", items: [] }, menu), false);
+  const order = {
+    id: "NK-1234567",
+    customer: "Ada",
+    fulfilment: "pickup",
+    address: "Pickup at the kitchen",
+    items: [{ name: "Unknown dish", variant: "", qty: 1, price: 1000 }],
+    subtotal: 1000,
+    deliveryFee: 0,
+    note: "",
+    stage: 0
+  };
+  assert.equal(isValidDemoOrder(order, menu), false);
+});
